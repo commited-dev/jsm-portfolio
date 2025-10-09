@@ -12,7 +12,6 @@ export const MagicButton: React.FC<MagicButtonProps> = ({
   title,
   icon,
   position,
-  handleClick,
   otherClasses,
 }) => {
   return (
@@ -21,7 +20,9 @@ export const MagicButton: React.FC<MagicButtonProps> = ({
       <span
         className={`inline-flex h-full w-full cursor-pointer items-center justify-center rounded-lg bg-slate-950 px-6 text-sm font-medium text-white backdrop-blur-3xl ${otherClasses}`}
       >
+        {position === 'left' && <span className="mr-2">{icon}</span>}
         {title}
+        {position === 'right' && <span className="ml-2">{icon}</span>}
       </span>
     </button>
   );
